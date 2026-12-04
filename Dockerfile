@@ -9,10 +9,10 @@ COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0' \
     && python -m pip install --no-cache-dir -r requirements.txt \
     && python -m pip check
-COPY backend backend
-COPY frontend frontend
-COPY scripts scripts
-COPY .streamlit .streamlit
+COPY --chown=assistant:assistant backend backend
+COPY --chown=assistant:assistant frontend frontend
+COPY --chown=assistant:assistant scripts scripts
+COPY --chown=assistant:assistant .streamlit .streamlit
 USER assistant
 EXPOSE 7860
 CMD ["bash", "scripts/start.sh"]

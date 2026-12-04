@@ -133,7 +133,7 @@ The retrieval benchmark uses six annotated questions about three public document
 
 Generation evaluation records real LLM responses with and without retrieval. The review CSV includes reference answers, actual excerpts, latency, an identifier check, and context precision and recall calculated against the annotated passage. Complete the remaining review fields using values from 0 to 1. Rate answer relevance against the question, faithfulness against the supplied excerpts or reference evidence, hallucination by the presence of unsupported factual claims, and citation correctness by whether cited passages support the attached claims. The aggregation command rejects incomplete reviews. Baseline citation and context metrics are inapplicable.
 
-The initial cloud run passed 17 tests with two pretrained-model tests skipped. Chromium verified the real Streamlit workspace against FastAPI. The cloud proxy denied access to the pretrained model, so no MiniLM benchmark scores or generation scores are reported.
+The initial cloud run passed 17 tests with two pretrained-model tests skipped. Chromium verified document upload, search, source inspection, regeneration, and deletion through Streamlit and FastAPI with the offline test encoder. The cloud proxy denied access to the pretrained model, so no MiniLM benchmark scores or generation scores are reported.
 
 ## Scope and limitations
 
