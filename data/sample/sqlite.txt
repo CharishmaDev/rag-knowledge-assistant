@@ -1,0 +1,17 @@
+SQLite Write-Ahead Logging
+Source: https://sqlite.org/wal.html
+Technical notes based on the SQLite documentation.
+
+In rollback journal mode, SQLite copies original database pages into a separate
+rollback journal before changing the database. In write-ahead logging (WAL)
+mode, SQLite instead appends changed pages to a write-ahead log. A commit
+occurs when a commit record is appended to the WAL.
+
+A checkpoint transfers frames from the WAL back into the main database.
+A reader remembers the location of the last valid commit record in the WAL
+at the start of its transaction. SQLite calls this location the reader's
+end mark. Readers can continue while a writer appends to the WAL, but
+there is only one writer at a time.
+
+A WAL database requires that all processes accessing it run on the same host.
+WAL is unsuitable for a database shared across hosts over a network filesystem.

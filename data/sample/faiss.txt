@@ -1,0 +1,16 @@
+FAISS Indexes and Metrics
+Sources: https://github.com/facebookresearch/faiss/wiki/Faiss-indexes
+         https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances
+Technical notes based on the FAISS documentation.
+
+IndexFlatIP performs exact search by inner product. If database and query vectors
+are L2 normalized, their inner product equals cosine similarity. Normalize the
+database vectors before adding them and normalize each query before searching.
+
+IndexFlatL2 performs exact search by squared Euclidean distance. Its results are
+ordered so the nearest vectors have the lowest squared distance. FAISS reports
+squared L2 distances, avoiding the square root.
+
+Flat indexes store the full vectors. Approximate index families trade search
+accuracy for speed or memory. HNSW builds a graph used during search. IVF
+partitions vectors into inverted lists to restrict the candidates examined.

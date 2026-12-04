@@ -1,0 +1,13 @@
+FastAPI Request Validation and Documentation
+Sources: https://fastapi.tiangolo.com/tutorial/body/
+         https://fastapi.tiangolo.com/tutorial/handling-errors/
+Technical notes based on the FastAPI documentation.
+
+FastAPI uses Pydantic models to parse and validate JSON request bodies. With
+the default exception handler, a request validation error returns HTTP 422.
+Application code can raise HTTPException to return a specific HTTP status
+with a detail message.
+
+FastAPI automatically generates an OpenAPI schema from route declarations
+and their types. By default, the schema is served at /openapi.json. Swagger
+UI is available at /docs and ReDoc is available at /redoc.

@@ -1,0 +1,8 @@
+[
+  {"question":"What does a SQLite WAL checkpoint do?", "file":"sqlite.txt","passage":"A checkpoint transfers frames from the WAL back into the main database.","answer":"It transfers frames from the WAL back into the main database."},
+  {"question":"Can several SQLite WAL writers write simultaneously?", "file":"sqlite.txt","passage":"there is only one writer at a time","answer":"No. SQLite WAL allows one writer at a time."},
+  {"question":"How should vectors be prepared for cosine similarity with FAISS IndexFlatIP?", "file":"faiss.txt","passage":"Normalize the database vectors before adding them","answer":"L2 normalize both database vectors and query vectors before indexing and searching."},
+  {"question":"What distance is reported by FAISS IndexFlatL2?", "file":"faiss.txt","passage":"FAISS reports squared L2 distances","answer":"It reports squared Euclidean distance."},
+  {"question":"Which status does FastAPI return for an invalid request body?", "file":"fastapi.txt","passage":"a request validation error returns HTTP 422","answer":"HTTP 422 by default."},
+  {"question":"Where is FastAPI Swagger UI by default?", "file":"fastapi.txt","passage":"UI is available at /docs","answer":"Swagger UI is available at /docs."}
+]
