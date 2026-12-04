@@ -7,7 +7,7 @@ font = "sans serif"
 
 [server]
 headless = true
-maxUploadSize = 100
+maxUploadSize = 20
 
 [browser]
 gatherUsageStats = false

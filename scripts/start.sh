@@ -19,9 +19,11 @@ export BACKEND_URL="${BACKEND_URL:-http://127.0.0.1:${api_port}}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-2}"
 export HF_HUB_DISABLE_XET="${HF_HUB_DISABLE_XET:-1}"
 python_bin="${APP_PYTHON:-.venv/bin/python}"
+max_upload="$("${python_bin}" -c 'from backend.config import Settings; print(Settings().max_upload_mb)')"
 
 "${python_bin}" -m uvicorn backend.main:app --host "${api_host}" --port "${api_port}" &
 api_pid=$!
-"${python_bin}" -m streamlit run frontend/app.py --server.address 0.0.0.0 --server.port "${ui_port}" &
+"${python_bin}" -m streamlit run frontend/app.py --server.address 0.0.0.0 --server.port "${ui_port}" \
+    --server.maxUploadSize "${max_upload}" &
 ui_pid=$!
 wait -n "${api_pid}" "${ui_pid}"
